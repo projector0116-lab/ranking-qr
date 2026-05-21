@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>点数入力画面</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { font-family: "Helvetica Neue", Arial, sans-serif; background: #f0f8ff; color: #333; padding: 20px; text-align: center; }
+        .card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 400px; margin: auto; }
+        h2 { color: #00a0e9; font-size: 1.1rem; margin-bottom: 20px; }
+        .input-group { display: flex; align-items: center; margin-bottom: 10px; background: #f8fbff; padding: 10px; border-radius: 12px; }
+        span { width: 60px; font-weight: bold; }
+        input { flex: 1; padding: 10px; border: 2px solid #e0eef5; border-radius: 8px; font-size: 1.1rem; text-align: right; outline: none; }
+        input:focus { border-color: #00a0e9; }
+        #qrcode { display: flex; justify-content: center; margin-top: 20px; padding: 10px; background: #fff; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>点数入力</h2>
+        <div id="inputs">
+            <script>
+                for(let i=1; i<=8; i++) {
+                    document.write(`<div class="input-group"><span>${i}組</span><input type="number" id="pts${i}" value="0" oninput="generateQR()"></div>`);
+                }
+            </script>
+        </div>
+        <div id="qrcode"></div>
+    </div>
+    <script>
+        function generateQR() {
+            let pts = [];
+            for(let i=1; i<=8; i++) { pts.push(document.getElementById('pts'+i).value || 0); }
+            document.getElementById("qrcode").innerHTML = "";
+            new QRCode(document.getElementById("qrcode"), { text: pts.join(','), width: 200, height: 200, colorDark: "#00a0e9" });
+        }
+        window.onload = generateQR;
+    </script>
+</body>
+</html>
